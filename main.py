@@ -43,7 +43,7 @@ logger = get_logger("main")
 
 
 class AutoCsrfAndHeadersMiddleware:
-    """Agrega cabeceras de seguridad y respuesta sin reescribir el HTML."""
+
 
     def __init__(self, get_response):
         self.get_response = get_response
