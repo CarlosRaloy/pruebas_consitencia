@@ -983,9 +983,9 @@ def exportar_pdf(request):
         muestra_db = MuestraEnsayoDB.objects.filter(num_muestra=num_muestra_raw).first()
 
         if muestra_db and muestra_db.fecha_registro:
-            fecha_emision = timezone.localtime(muestra_db.fecha_registro).strftime("%d/%m/%Y")
+            fecha_emision = formatear_fecha_local(muestra_db.fecha_registro, "%d/%m/%Y")
         else:
-            fecha_emision = timezone.localtime(timezone.now()).strftime("%d/%m/%Y")
+            fecha_emision = formatear_fecha_local(timezone.now(), "%d/%m/%Y")
 
         buffer = io.BytesIO()
         doc = SimpleDocTemplate(buffer, pagesize=letter, rightMargin=36, leftMargin=36, topMargin=36, bottomMargin=36)
@@ -1420,3 +1420,6 @@ application = get_wsgi_application()
 if __name__ == "__main__":
     logger.info('accion=arranque estado=ok version="%s" argv=%s', APP_VERSION, sys.argv[1:])
     execute_from_command_line(sys.argv)
+
+
+
